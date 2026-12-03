@@ -2,11 +2,11 @@
    THE LAGOON TRAVEL — devis.js
    Multi-step quote request form with EmailJS submission
 
-   ⚠️ CONFIGURATION REQUISE :
-   2. Configurer EmailJS sur emailjs.com :
-      Remplacer SERVICE_ID / TEMPLATE_DEVIS / PUBLIC_KEY
-   3. Créer un compte Calendly et remplacer l'URL placeholder
-      → https://calendly.com
+   CONFIGURATION :
+   - EmailJS : service service_uzye2t9, modèle template_y3w3o6a, clé publique _0yMExrULTKPj4fc1
+     (la clé publique est aussi dans contact.html et devis.html).
+     Le destinataire est fixé dans le modèle EmailJS : to_email n'est pas envoyé.
+   - Calendly : https://calendly.com/thelagoontravel/30min (devis.html)
    ============================================================ */
 
 let currentStep = 1;
@@ -273,12 +273,11 @@ async function submitForm() {
   try {
     if (typeof emailjs === 'undefined') throw new Error('EmailJS indisponible');
 
-    await emailjs.send('SERVICE_ID', 'TEMPLATE_DEVIS', {
+    await emailjs.send('service_uzye2t9', 'template_y3w3o6a', {
       ...data,
       reply_to: data.email,
-      to_email: 'thelagoon.mu@gmail.com',
       subject: `📋 Nouveau devis - ${data.formule} - ${data.firstname} ${data.lastname}`
-    }, 'PUBLIC_KEY');
+    }, '_0yMExrULTKPj4fc1');
 
     // ⚠️ WhatsApp Business webhook — décommenter pour activer
     // await fetch('VOTRE_WEBHOOK_URL', {
